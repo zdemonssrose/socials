@@ -67,7 +67,31 @@
       <div class="card-bottom"><span class="bottom-line"></span><span>THANKS FOR STOPPING BY</span><span class="bottom-line"></span></div>
     </section>
 
-    <footer><span class="footer-dot"></span> © 2026 OT | d3mon <span class="footer-separator">/</span> ALL RIGHTS RESERVED</footer>
+
+<section class="music-player" aria-label="Reproductor de música">
+  <div class="music-head">
+    <div class="music-symbol">♫</div>
+    <div><small>Music</small><h3>Music player</h3></div>
+    <span class="player-tag"><i></i> PLAYER</span>
+  </div>
+  <div class="now-playing">
+    <div class="record-art" id="recordArt"><div class="record"><i></i></div><b>OT</b></div>
+    <div class="song-info"><strong id="songTitle">Select a song</strong><span id="songArtist">your music files</span><small id="songState">ready to play</small></div>
+  </div>
+  <div class="seek-row"><span id="elapsed">0:00</span><input id="musicSeek" type="range" min="0" max="1000" value="0"><span id="total">0:00</span></div>
+  <div class="music-buttons">
+    <button id="musicPrev" aria-label="Anterior" type="button">|◀</button>
+    <button id="musicToggle" class="main-play" aria-label="Reproducir" type="button">▶</button>
+    <button id="musicNext" aria-label="Siguiente" type="button">▶|</button>
+    <label class="volume">♪ <input id="musicVolume" type="range" min="0" max="1" step=".01" value=".8"></label>
+  </div>
+  <div class="playlist-title"><span>PLAYLIST</span><span id="musicCount">0 SONGS</span></div>
+  <div id="musicEmpty" class="music-empty"><b>♫</b><span>Theres no songs</span><small>upload the songs into the folder<code>music</code> and add them in the playlist.js</small></div>
+  <ol id="musicList" class="music-list"></ol>
+  <div class="music-note">♫ &nbsp; Songs uploaded by the dev</div>
+  <audio id="musicAudio" preload="metadata"></audio>
+</section>
+<footer><span class="footer-dot"></span> © 2026 OT | d3mon <span class="footer-separator">/</span> ALL RIGHTS RESERVED</footer>
   </main>
 
   <script>
@@ -100,5 +124,113 @@
       });
     })();
   </script>
+
+  <script src="music/playlist.js"></script>
+  <script>
+    (() => {
+      const audio = document.getElementById("musicAudio");
+      const listEl = document.getElementById("musicList");
+      const emptyEl = document.getElementById("musicEmpty");
+      const countEl = document.getElementById("musicCount");
+      const titleEl = document.getElementById("songTitle");
+      const artistEl = document.getElementById("songArtist");
+      const stateEl = document.getElementById("songState");
+      const toggleBtn = document.getElementById("musicToggle");
+      const seek = document.getElementById("musicSeek");
+      const elapsed = document.getElementById("elapsed");
+      const total = document.getElementById("total");
+      const volume = document.getElementById("musicVolume");
+      const prevBtn = document.getElementById("musicPrev");
+      const nextBtn = document.getElementById("musicNext");
+      const tracks = Array.isArray(window.DEMON_PLAYLIST) ? window.DEMON_PLAYLIST : [];
+      let current = -1;
+
+      const time = (seconds) => {
+        if (!Number.isFinite(seconds)) return "0:00";
+        const m = Math.floor(seconds / 60);
+        const s = Math.floor(seconds % 60).toString().padStart(2, "0");
+        return `${m}:${s}`;
+      };
+
+      const render = () => {
+        listEl.innerHTML = "";
+        countEl.textContent = `${tracks.length} ${tracks.length === 1 ? "CANCIÓN" : "CANCIONES"}`;
+        emptyEl.hidden = tracks.length > 0;
+        tracks.forEach((track, index) => {
+          const li = document.createElement("li");
+          li.className = "music-track";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "track-pick";
+          button.innerHTML = `<span class="track-number">${String(index + 1).padStart(2, "0")}</span><span class="track-copy"><strong></strong><small></small></span><span class="track-play">▶</span>`;
+          button.querySelector("strong").textContent = track.title || `Canción ${index + 1}`;
+          button.querySelector("small").textContent = track.artist || "OT | d3mon";
+          button.addEventListener("click", () => play(index));
+          li.appendChild(button);
+          listEl.appendChild(li);
+        });
+      };
+
+      const play = async (index) => {
+        if (!tracks.length) return;
+        current = (index + tracks.length) % tracks.length;
+        const track = tracks[current];
+        audio.src = track.src;
+        titleEl.textContent = track.title || `Canción ${current + 1}`;
+        artistEl.textContent = track.artist || "OT | d3mon";
+        stateEl.textContent = "CARGANDO...";
+        [...listEl.children].forEach((li, i) => li.classList.toggle("active", i === current));
+        try {
+          await audio.play();
+          toggleBtn.textContent = "Ⅱ";
+          toggleBtn.setAttribute("aria-label", "Pausar");
+          stateEl.textContent = "REPRODUCIENDO";
+        } catch (e) {
+          stateEl.textContent = "PULSA REPRODUCIR";
+        }
+      };
+
+      toggleBtn.addEventListener("click", async () => {
+        if (!tracks.length) {
+          stateEl.textContent = "AÑADE CANCIONES A LA WEB";
+          return;
+        }
+        if (audio.paused) {
+          if (current < 0) return play(0);
+          try { await audio.play(); } catch (e) { stateEl.textContent = "NO SE PUDO REPRODUCIR"; }
+        } else {
+          audio.pause();
+        }
+      });
+      prevBtn.addEventListener("click", () => play(current <= 0 ? tracks.length - 1 : current - 1));
+      nextBtn.addEventListener("click", () => play(current + 1));
+      audio.addEventListener("play", () => {
+        toggleBtn.textContent = "Ⅱ";
+        toggleBtn.setAttribute("aria-label", "Pausar");
+        stateEl.textContent = "REPRODUCIENDO";
+      });
+      audio.addEventListener("pause", () => {
+        toggleBtn.textContent = "▶";
+        toggleBtn.setAttribute("aria-label", "Reproducir");
+        if (audio.currentTime > 0 && !audio.ended) stateEl.textContent = "EN PAUSA";
+      });
+      audio.addEventListener("ended", () => play(current + 1));
+      audio.addEventListener("loadedmetadata", () => { total.textContent = time(audio.duration); });
+      audio.addEventListener("timeupdate", () => {
+        elapsed.textContent = time(audio.currentTime);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+        }
+      });
+      seek.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration)) audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+      });
+      volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+      audio.volume = Number(volume.value);
+      audio.addEventListener("error", () => { stateEl.textContent = "ARCHIVO NO ENCONTRADO"; });
+      render();
+    })();
+  </script>
+
 </body>
 </html>
