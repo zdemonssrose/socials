@@ -1,234 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>OT | d3mon | Socials</title>
-
-    <!-- Website icon -->
-    <link rel="icon" type="image/png" href="assets/d3mon.png">
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="OT | d3mon — Gamer + Developer">
+  <title>OT | d3mon — Socials</title>
+  <link rel="icon" type="image/png" href="assets/d3mon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="background-glow"></div>
-
-    <main>
-
-        <!-- Header -->
-        <header class="header">
-
-            <div class="top-pfp">
-                <img src="assets/d3mon.png" alt="OT | d3mon">
-            </div>
-
-            <h1>OT | d3mon</h1>
-
-            <p>
-                GAMER + DEVELOPER
-            </p>
-
-        </header>
-
-
-        <!-- Social card -->
-        <section class="social-card">
-
-            <div class="card-pfp">
-                <img src="assets/d3mon.png" alt="OT | d3mon">
-            </div>
-
-            <h2>OT | d3mon</h2>
-
-            <div class="description">
-                + 18
-                <span>•</span>
-                Gamer
-                <span>•</span>
-                Developer
-            </div>
-
-
-            <!-- Discord -->
-            <a
-                href="https://discord.gg/y3zenUgaHk"
-                target="_blank"
-                class="social-link"
-            >
-
-                <div class="social-icon discord">
-                    💬
-                </div>
-
-                <div class="social-info">
-                    <strong>Discord</strong>
-                    <small>ot_d3mon</small>
-                </div>
-
-                <div class="arrow">
-                    →
-                </div>
-
-            </a>
-
-
-            <!-- TikTok -->
-            <a
-                href="https://www.tiktok.com"
-                target="_blank"
-                class="social-link"
-            >
-
-                <div class="social-icon">
-                    ♪
-                </div>
-
-                <div class="social-info">
-                    <strong>TikTok</strong>
-                    <small>@ot_d3mon</small>
-                </div>
-
-                <div class="arrow">
-                    →
-                </div>
-
-            </a>
-
-
-            <!-- YouTube -->
-            <a
-                href="https://www.github.com/zdemonssrose"
-                target="_blank"
-                class="social-link"
-            >
-
-                <div class="social-icon">
-                    ▶
-                </div>
-
-                <div class="social-info">
-                    <strong>Github</strong>
-                    <small>@zdemonssrose</small>
-                </div>
-
-                <div class="arrow">
-                    →
-                </div>
-
-            </a>
-
-
-            <!-- Twitter / X -->
-            <a
-                href="https://twitter.com/ot_d3mon"
-                target="_blank"
-                class="social-link"
-            >
-
-                <div class="social-icon">
-                    𝕏
-                </div>
-
-                <div class="social-info">
-                    <strong>Twitter</strong>
-                    <small>@OT | d3mon</small>
-                </div>
-
-                <div class="arrow">
-                    →
-                </div>
-
-            </a>
-
-        </section>
-
-
-        <footer>
-            © 2026 OT | d3mon
-        </footer>
-
-    </main>
-<script>
-
-const card = document.querySelector(".social-card");
-
-card.addEventListener("mousemove", (event) => {
-
-    const rect = card.getBoundingClientRect();
-
-    /* Posición del cursor dentro de la tarjeta */
-
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-
-    /* Convertir a porcentaje */
-
-    const xPercent = (x / rect.width) * 100;
-    const yPercent = (y / rect.height) * 100;
-
-
-    /* Intensidad de la inclinación */
-
-    const rotateY =
-        ((xPercent - 50) / 50) * 8;
-
-    const rotateX =
-        ((50 - yPercent) / 50) * 8;
-
-
-    /* Aplicar rotación */
-
-    card.style.transform = `
-        perspective(1000px)
-        rotateX(${rotateX}deg)
-        rotateY(${rotateY}deg)
-        scale(1.02)
-    `;
-
-
-    /* Mover el brillo */
-
-    card.style.setProperty(
-        "--mouse-x",
-        `${xPercent}%`
-    );
-
-    card.style.setProperty(
-        "--mouse-y",
-        `${yPercent}%`
-    );
-
-});
-
-
-/* Cuando el cursor sale */
-
-card.addEventListener("mouseleave", () => {
-
-    card.style.transform = `
-        perspective(1000px)
-        rotateX(0deg)
-        rotateY(0deg)
-        scale(1)
-    `;
-
-    card.style.setProperty(
-        "--mouse-x",
-        "50%"
-    );
-
-    card.style.setProperty(
-        "--mouse-y",
-        "50%"
-    );
-
-});
-
-</script>
-
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="light-beam" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <header class="header">
+      <div class="top-pfp">
+        <span class="avatar-ring"></span>
+        <img src="assets/d3mon.png" alt="OT | d3mon">
+      </div>
+      <p class="eyebrow"><span></span> DIGITAL SPACE</p>
+      <h1>OT <span>|</span> d3mon</h1>
+      <p class="tagline">GAMER <i>+</i> DEVELOPER</p>
+    </header>
+
+    <section class="social-card" aria-label="Social profiles">
+      <div class="card-shine" aria-hidden="true"></div>
+      <div class="card-topline"><span>CONNECT WITH ME</span><span class="topline-mark">✳</span></div>
+
+      <div class="card-profile">
+        <div class="card-pfp"><img src="assets/d3mon.png" alt="OT | d3mon"></div>
+        <h2>OT <span>|</span> d3mon</h2>
+        <p class="description"><span>+18</span><b>·</b> Gamer <b>·</b> Developer</p>
+      </div>
+
+      <div class="links-label">MY SOCIALS <span>04 PLATFORMS</span></div>
+      <nav class="social-list" aria-label="Social networks">
+        <a href="https://discord.com/users/1368298052883841024" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="social-icon discord">⌁</span>
+          <span class="social-info"><strong>Discord</strong><small>OT | d3mon</small></span>
+          <span class="link-action" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="social-icon tiktok">♪</span>
+          <span class="social-info"><strong>TikTok</strong><small>@ot_d3mon</small></span>
+          <span class="link-action" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://www.github.com/zdemonssrose" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="social-icon github">⌘</span>
+          <span class="social-info"><strong>GitHub</strong><small>@zdemonssrose</small></span>
+          <span class="link-action" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://twitter.com/zDemonSSRose" target="_blank" rel="noopener noreferrer" class="social-link">
+          <span class="social-icon twitter">𝕏</span>
+          <span class="social-info"><strong>Twitter</strong><small>@zDemonSSRose</small></span>
+          <span class="link-action" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+      <div class="card-bottom"><span class="bottom-line"></span><span>THANKS FOR STOPPING BY</span><span class="bottom-line"></span></div>
+    </section>
+
+    <footer><span class="footer-dot"></span> © 2026 OT | d3mon <span class="footer-separator">/</span> ALL RIGHTS RESERVED</footer>
+  </main>
+
+  <script>
+    (() => {
+      const card = document.querySelector(".social-card");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (!card || !finePointer.matches || reduceMotion.matches) return;
+
+      let frame = null;
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          card.style.setProperty("--pointer-x", `${x * 100}%`);
+          card.style.setProperty("--pointer-y", `${y * 100}%`);
+          card.style.transform = `perspective(1200px) rotateX(${(0.5 - y) * 3.5}deg) rotateY(${(x - 0.5) * 4}deg)`;
+        });
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (frame) cancelAnimationFrame(frame);
+        card.style.transform = "perspective(1200px) rotateX(0) rotateY(0)";
+        card.style.setProperty("--pointer-x", "50%");
+        card.style.setProperty("--pointer-y", "35%");
+      });
+    })();
+  </script>
 </body>
 </html>
